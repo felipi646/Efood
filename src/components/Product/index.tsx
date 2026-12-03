@@ -1,17 +1,6 @@
 import { useNavigate } from "react-router-dom";
 
-import {
-  Card,
-  Imagem,
-  Categorias,
-  Categoria,
-  Conteudo,
-  Titulo,
-  Nota,
-  Descricao,
-  Botao,
-  Cabecalho,
-} from "./styles";
+import * as S from "./styles";
 
 interface ProductProps {
   id: number;
@@ -41,24 +30,26 @@ const Product = ({
   };
 
   return (
-    <Card>
-      <Imagem src={imagem} alt={titulo} />
-      <Categorias>
-        {destaque && <Categoria>Destaque da semana</Categoria>}
-        <Categoria>{categoria}</Categoria>
-      </Categorias>
+    <S.Card>
+      <S.Imagem src={imagem} alt={titulo} />
+      <S.Categorias>
+        {destaque && <S.Categoria>Destaque da semana</S.Categoria>}
+        <S.Categoria>{categoria}</S.Categoria>
+      </S.Categorias>
 
-      <Conteudo>
-        <Cabecalho>
-          <Titulo>{titulo}</Titulo>
-          <Nota>{nota}⭐</Nota>
-        </Cabecalho>
+      <S.Conteudo>
+        <S.Cabecalho>
+          <S.Titulo>{titulo}</S.Titulo>
+          <S.Nota>{nota}⭐</S.Nota>
+        </S.Cabecalho>
 
-        <Descricao>{getDescricao(descricao)}</Descricao>
+        <S.Descricao>{getDescricao(descricao)}</S.Descricao>
 
-        <Botao onClick={() => navigate(`/restaurante/${id}`)}>Saiba mais</Botao>
-      </Conteudo>
-    </Card>
+        <S.Botao onClick={() => navigate(`/restaurante/${id}`)}>
+          Saiba mais
+        </S.Botao>
+      </S.Conteudo>
+    </S.Card>
   );
 };
 

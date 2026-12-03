@@ -40,4 +40,5 @@ export const CartButton = styled.span`
   font-weight: 700;
   color: #e66767;
   text-align: right;
+  cursor: pointer;
 `;

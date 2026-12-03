@@ -1,15 +1,4 @@
-import {
-  FundoModal,
-  ModalContainer,
-  ImagemModal,
-  ConteudoModal,
-  TituloModal,
-  DescricaoModal,
-  PorcaoModal,
-  BotaoModal,
-  FecharModal,
-  ImagemFechar,
-} from "./styles";
+import * as S from "./styles";
 
 import fechar from "../../assets/fechar.png";
 import { useDispatch } from "react-redux";
@@ -55,24 +44,24 @@ const ModalProduto = ({
   };
 
   return (
-    <FundoModal onClick={aoFechar}>
-      <ModalContainer onClick={(evento) => evento.stopPropagation()}>
-        <FecharModal onClick={aoFechar} aria-label="Fechar modal">
-          <ImagemFechar src={fechar} alt="" />
-        </FecharModal>
+    <S.FundoModal onClick={aoFechar}>
+      <S.ModalContainer onClick={(evento) => evento.stopPropagation()}>
+        <S.FecharModal onClick={aoFechar} aria-label="Fechar modal">
+          <S.ImagemFechar src={fechar} alt="" />
+        </S.FecharModal>
 
-        <ImagemModal src={imagem} alt={titulo} />
+        <S.ImagemModal src={imagem} alt={titulo} />
 
-        <ConteudoModal>
-          <TituloModal>{titulo}</TituloModal>
-          <DescricaoModal>{descricao}</DescricaoModal>
-          <PorcaoModal>{porcao}</PorcaoModal>
-          <BotaoModal onClick={addToCart}>
+        <S.ConteudoModal>
+          <S.TituloModal>{titulo}</S.TituloModal>
+          <S.DescricaoModal>{descricao}</S.DescricaoModal>
+          <S.PorcaoModal>{porcao}</S.PorcaoModal>
+          <S.BotaoModal onClick={addToCart}>
             Adicionar ao carrinho - R$ {preco.toFixed(2).replace(".", ",")}
-          </BotaoModal>
-        </ConteudoModal>
-      </ModalContainer>
-    </FundoModal>
+          </S.BotaoModal>
+        </S.ConteudoModal>
+      </S.ModalContainer>
+    </S.FundoModal>
   );
 };
 

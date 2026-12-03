@@ -33,6 +33,13 @@ export const Sidebar = styled.aside`
   box-sizing: border-box;
   padding: 32px 8px 0 8px;
   position: relative;
+
+  .empty-text {
+    font-size: 14px;
+    line-height: 22px;
+    color: #ffebd9;
+    text-align: center;
+  }
 `;
 
 export const CartItem = styled.div`

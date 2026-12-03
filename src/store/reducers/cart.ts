@@ -16,6 +16,10 @@ const cartSlice = createSlice({
   name: "cart",
   initialState,
   reducers: {
+    clear: (state) => {
+      state.items = [];
+      state.isOpen = false;
+    },
     add: (state, action: PayloadAction<Produto>) => {
       const produto = state.items.find(
         (item) =>
@@ -47,5 +51,5 @@ const cartSlice = createSlice({
   },
 });
 
-export const { add, open, close, remove } = cartSlice.actions;
+export const { add, open, close, remove, clear } = cartSlice.actions;
 export default cartSlice.reducer;

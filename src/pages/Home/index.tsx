@@ -1,8 +1,8 @@
 import Banner from "../../components/Banner";
 import ProductsList from "../../components/ProductsList";
-import { HomeContainer } from "./styles";
 import Footer from "../../components/Footer";
 import { useEffect, useState } from "react";
+import * as S from "./styles";
 
 interface Restaurante {
   id: number;
@@ -25,11 +25,11 @@ const Home = () => {
   }, []);
 
   return (
-    <HomeContainer>
+    <S.HomeContainer>
       <Banner />
       <ProductsList restaurantes={restaurantes} />
       <Footer />
-    </HomeContainer>
+    </S.HomeContainer>
   );
 };
 

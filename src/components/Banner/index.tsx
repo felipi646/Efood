@@ -1,17 +1,17 @@
 import logo from "../../assets/logo.png";
-import { BannerContainer, Logo, Titulo } from "./styles";
+import * as S from "./styles";
 
 const Banner = () => {
   return (
-    <BannerContainer>
-      <Logo src={logo} alt="eFood" />
+    <S.BannerContainer>
+      <S.Logo src={logo} alt="eFood" />
 
-      <Titulo>
+      <S.Titulo>
         Viva experiências gastronômicas
         <br />
         no conforto da sua casa
-      </Titulo>
-    </BannerContainer>
+      </S.Titulo>
+    </S.BannerContainer>
   );
 };
 

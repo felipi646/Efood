@@ -1,5 +1,5 @@
 import Product from "../Product";
-import { Lista, Container } from "./styles";
+import * as S from "./styles";
 
 interface Restaurante {
   id: number;
@@ -17,8 +17,8 @@ interface ProductsListProps {
 
 const ProductsList = ({ restaurantes }: ProductsListProps) => {
   return (
-    <Container>
-      <Lista>
+    <S.Container>
+      <S.Lista>
         {restaurantes.map((restaurante) => (
           <Product
             key={restaurante.id}
@@ -31,8 +31,8 @@ const ProductsList = ({ restaurantes }: ProductsListProps) => {
             destaque={restaurante.destacado}
           />
         ))}
-      </Lista>
-    </Container>
+      </S.Lista>
+    </S.Container>
   );
 };
 

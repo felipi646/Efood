@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Card, Imagem, Titulo, Descricao, Botao } from "./styles";
+import * as S from "./styles";
 
 import ModalProduto from "../Modal";
 
@@ -28,12 +28,12 @@ const MenuItem = ({
 
   return (
     <>
-      <Card>
-        <Imagem src={imagem} alt={titulo} />
-        <Titulo>{titulo}</Titulo>
-        <Descricao>{descricao}</Descricao>
-        <Botao onClick={() => setModalAberta(true)}>Mais detalhes</Botao>
-      </Card>
+      <S.Card>
+        <S.Imagem src={imagem} alt={titulo} />
+        <S.Titulo>{titulo}</S.Titulo>
+        <S.Descricao>{descricao}</S.Descricao>
+        <S.Botao onClick={() => setModalAberta(true)}>Mais detalhes</S.Botao>
+      </S.Card>
       {modalAberta && (
         <ModalProduto
           id={id}

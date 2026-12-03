@@ -1,11 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import {
-  HeaderContainer,
-  HeaderContent,
-  Logo,
-  CartButton,
-  Restaurantes,
-} from "./styles";
+import * as S from "./styles";
 
 import logo from "../../assets/logo.png";
 
@@ -23,15 +17,15 @@ const Header = () => {
   };
 
   return (
-    <HeaderContainer>
-      <HeaderContent>
-        <Restaurantes>Restaurantes</Restaurantes>
-        <Logo src={logo} alt="eFood" onClick={() => navigate("/")} />
-        <CartButton onClick={openCart}>
+    <S.HeaderContainer>
+      <S.HeaderContent>
+        <S.Restaurantes>Restaurantes</S.Restaurantes>
+        <S.Logo src={logo} alt="eFood" onClick={() => navigate("/")} />
+        <S.CartButton onClick={openCart}>
           {items.length} produto(s) no carrinho
-        </CartButton>
-      </HeaderContent>
-    </HeaderContainer>
+        </S.CartButton>
+      </S.HeaderContent>
+    </S.HeaderContainer>
   );
 };
 

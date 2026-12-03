@@ -1,17 +1,9 @@
 import Header from "../../components/Header";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import {
-  RestaurantContainer,
-  Capa,
-  Categoria,
-  Nome,
-  Imagem,
-  Sobreposicao,
-  Cardapio,
-} from "./styles";
 import MenuItem from "../../components/MenuItem";
 import Footer from "../../components/Footer";
+import * as S from "./styles";
 
 export interface Produto {
   id: number;
@@ -51,16 +43,16 @@ const Restaurant = () => {
   }
 
   return (
-    <RestaurantContainer>
+    <S.RestaurantContainer>
       <Header />
 
-      <Capa>
-        <Imagem src={restaurante.capa} alt={restaurante.titulo} />
-        <Sobreposicao />
-        <Categoria>{restaurante.tipo}</Categoria>
-        <Nome>{restaurante.titulo}</Nome>
-      </Capa>
-      <Cardapio>
+      <S.Capa>
+        <S.Imagem src={restaurante.capa} alt={restaurante.titulo} />
+        <S.Sobreposicao />
+        <S.Categoria>{restaurante.tipo}</S.Categoria>
+        <S.Nome>{restaurante.titulo}</S.Nome>
+      </S.Capa>
+      <S.Cardapio>
         {restaurante.cardapio.map((produto) => (
           <MenuItem
             key={produto.id}
@@ -74,9 +66,9 @@ const Restaurant = () => {
             preco={produto.preco}
           />
         ))}
-      </Cardapio>
+      </S.Cardapio>
       <Footer />
-    </RestaurantContainer>
+    </S.RestaurantContainer>
   );
 };
 
