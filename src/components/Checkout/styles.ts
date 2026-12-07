@@ -19,6 +19,12 @@ export const FormEntrega = styled.form`
   margin-top: 0;
   color: #ffebd9;
 
+  .erro {
+    color: #fff;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
   p {
     font-size: 14px;
     line-height: 22px;

@@ -44,10 +44,40 @@ const Checkout = ({ onBack }: Props) => {
     return total + item.preco;
   }, 0);
 
+  const [erroCep, setErroCep] = useState("");
+  const [erroNumero, setErroNumero] = useState("");
+  const [erroCartao, setErroCartao] = useState("");
+  const [erroCvv, setErroCvv] = useState("");
+  const [erroMes, setErroMes] = useState("");
+  const [erroAno, setErroAno] = useState("");
+
   const continuarPagamento = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const formulario = new FormData(e.currentTarget);
+
+    setErroNumero("");
+    setErroCep("");
+
+    let temErro = false;
+
+    const cep = String(formulario.get("zipCode") ?? "").replace(/\D/g, "");
+
+    if (cep.length !== 8) {
+      setErroCep("Digite um CEP válido com 8 números");
+      temErro = true;
+    }
+
+    const numero = String(formulario.get("number") ?? "").replace(/\D/g, "");
+
+    if (numero.length === 0 || Number(numero) === 0) {
+      setErroNumero("Informe o número do endereço.");
+      temErro = true;
+    }
+
+    if (temErro) {
+      return;
+    }
 
     setDadosEntrega({
       receiver: formulario.get("receiver") as string,
@@ -65,10 +95,42 @@ const Checkout = ({ onBack }: Props) => {
     e.preventDefault();
     const formulario = new FormData(e.currentTarget);
 
+    setErroCartao("");
+
+    const numeroCartao = String(formulario.get("cardNumber") ?? "").replace(
+      /\D/g,
+      "",
+    );
+
+    if (numeroCartao.length !== 16) {
+      setErroCartao("Digite um número de cartão válido com 16 dígitos.");
+      return;
+    }
+
+    setErroCvv("");
+
+    const cvv = String(formulario.get("cvv") ?? "").replace(/\D/g, "");
+
+    if (cvv.length !== 3) {
+      setErroCvv("Digite um CVV válido com 3 dígitos.");
+      return;
+    }
+
+    setErroMes("");
+
     const mes = Number(formulario.get("month"));
 
-    if (mes < 1 || mes > 12) {
-      alert("Digite um mês válido, entre 01 e 12");
+    if (!mes || mes < 1 || mes > 12) {
+      setErroMes("Digite um mês válido, entre 01 e 12.");
+      return;
+    }
+
+    setErroAno("");
+
+    const ano = Number(formulario.get("year"));
+
+    if (!ano || ano < 26) {
+      setErroAno("Digite um ano de vencimento válido, a partir de 26.");
       return;
     }
 
@@ -134,8 +196,8 @@ const Checkout = ({ onBack }: Props) => {
                 name="zipCode"
                 mask="_____-___"
                 replacement={{ _: /\d/ }}
-                required
               />
+              {erroCep && <span className="erro">{erroCep}</span>}
             </div>
 
             <div>
@@ -146,8 +208,8 @@ const Checkout = ({ onBack }: Props) => {
                 name="number"
                 mask="___"
                 replacement={{ _: /\d/ }}
-                required
               />
+              {erroNumero && <span className="erro">{erroNumero}</span>}
             </div>
           </div>
 
@@ -181,8 +243,8 @@ const Checkout = ({ onBack }: Props) => {
                 mask="____ ____ ____ ____"
                 replacement={{ _: /\d/ }}
                 name="cardNumber"
-                required
               />
+              {erroCartao && <span className="erro">{erroCartao}</span>}
             </div>
 
             <div className="campo-cvv">
@@ -193,8 +255,8 @@ const Checkout = ({ onBack }: Props) => {
                 name="cvv"
                 mask="___"
                 replacement={{ _: /\d/ }}
-                required
               />
+              {erroCvv && <span className="erro">{erroCvv}</span>}
             </div>
           </div>
 
@@ -207,8 +269,8 @@ const Checkout = ({ onBack }: Props) => {
                 name="month"
                 mask="__"
                 replacement={{ _: /\d/ }}
-                required
               />
+              {erroMes && <span className="erro">{erroMes}</span>}
             </div>
 
             <div>
@@ -219,8 +281,8 @@ const Checkout = ({ onBack }: Props) => {
                 name="year"
                 mask="__"
                 replacement={{ _: /\d/ }}
-                required
               />
+              {erroAno && <span className="erro">{erroAno}</span>}
             </div>
           </div>
 
